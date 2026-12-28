@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\LoyaltyStore.Entities\LoyaltyStore.Entities.csproj" />
+  </ItemGroup>
+</Project>

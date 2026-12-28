@@ -1,0 +1,75 @@
+<h1>Artículos</h1>
+
+<p *ngIf="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
+
+<div class="administration">
+  <form class="panel" [formGroup]="form" (ngSubmit)="saveRecord()">
+    <h2>{{ editedRecord ? 'Editar artículo' : 'Nuevo artículo' }}</h2>
+
+    <label for="code">Código</label>
+    <input id="code" formControlName="code" type="text">
+    <small *ngIf="form.get('code')?.touched && form.get('code')?.invalid">Escribe el código</small>
+
+    <label for="description">Descripción</label>
+    <input id="description" formControlName="description" type="text">
+    <small *ngIf="form.get('description')?.touched && form.get('description')?.invalid">Escribe la descripción</small>
+
+    <label for="price">Precio</label>
+    <input id="price" formControlName="price" type="number" min="0.01" step="0.01">
+    <small *ngIf="form.get('price')?.touched && form.get('price')?.invalid">Escribe un precio mayor a cero</small>
+
+    <label for="stock">Stock</label>
+    <input id="stock" formControlName="stock" type="number" min="0" step="1">
+    <small *ngIf="form.get('stock')?.touched && form.get('stock')?.invalid">Escribe un número entero, cero o mayor</small>
+
+    <label for="image">Imagen</label>
+    <input #imageInput id="image" type="file" accept=".jpg,.jpeg,.png,.webp">
+
+    <fieldset>
+      <legend>Tiendas</legend>
+      <p *ngIf="!stores.length">Primero registra una tienda</p>
+      <label *ngFor="let store of stores" class="option">
+        <input type="checkbox" [checked]="isStoreSelected(store.id)" (change)="toggleStore(store.id)">
+        {{ store.branchName }}
+      </label>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" class="primary" [disabled]="isSaving">{{ isSaving ? 'Guardando' : 'Guardar' }}</button>
+      <button *ngIf="editedRecord" type="button" (click)="clearForm()">Cancelar</button>
+    </div>
+  </form>
+
+  <section class="panel records">
+    <p *ngIf="isLoading">Cargando</p>
+    <p *ngIf="!isLoading && !records.length">Todavía no hay artículos</p>
+
+    <table *ngIf="records.length">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Código</th>
+          <th>Descripción</th>
+          <th class="number">Precio</th>
+          <th class="number">Stock</th>
+          <th>Tiendas</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let article of records">
+          <td><img *ngIf="article.imagePath" class="thumbnail" [src]="article.imagePath" [alt]="article.description"></td>
+          <td>{{ article.code }}</td>
+          <td>{{ article.description }}</td>
+          <td class="number">{{ article.price | currency }}</td>
+          <td class="number">{{ article.stock }}</td>
+          <td>{{ getStoreNames(article) }}</td>
+          <td class="actions">
+            <button type="button" (click)="editRecord(article)">Editar</button>
+            <button type="button" class="danger" (click)="deleteRecord(article, article.description)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

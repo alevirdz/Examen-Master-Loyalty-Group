@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="$(EntityFrameworkVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LoyaltyStore.Business\LoyaltyStore.Business.csproj" />
+    <ProjectReference Include="..\LoyaltyStore.Entities\LoyaltyStore.Entities.csproj" />
+  </ItemGroup>
+</Project>

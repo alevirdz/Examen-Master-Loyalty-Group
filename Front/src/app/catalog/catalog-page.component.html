@@ -1,0 +1,26 @@
+<h1>Artículos</h1>
+
+<p *ngIf="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
+<p *ngIf="isLoading">Cargando</p>
+<p *ngIf="!isLoading && !errorMessage && !articles.length">Todavía no hay artículos</p>
+
+<div class="catalog">
+  <article *ngFor="let article of articles" class="panel">
+    <div class="picture">
+      <img *ngIf="article.imagePath; else withoutImage" [src]="article.imagePath" [alt]="article.description">
+      <ng-template #withoutImage><span>Sin imagen</span></ng-template>
+    </div>
+    <h2>{{ article.description }}</h2>
+    <p class="price">{{ article.price | currency }}</p>
+    <p class="detail">{{ article.stock ? 'Disponibles: ' + article.stock : 'Agotado' }}</p>
+    <p *ngIf="article.stores.length" class="detail">{{ getStoreNames(article) }}</p>
+    <button
+      *ngIf="!sessionService.isAdministrator"
+      type="button"
+      class="primary"
+      [disabled]="!canAddToCart(article)"
+      (click)="cartService.addArticle(article)">
+      {{ cartService.getQuantity(article.id) ? 'Agregar otro (' + cartService.getQuantity(article.id) + ')' : 'Agregar al carrito' }}
+    </button>
+  </article>
+</div>

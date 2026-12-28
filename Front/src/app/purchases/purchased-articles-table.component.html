@@ -1,0 +1,22 @@
+<p *ngIf="!purchasedArticles.length">Todavía no hay compras</p>
+
+<table *ngIf="purchasedArticles.length">
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Artículo</th>
+      <th class="number">Cantidad</th>
+      <th class="number">Precio</th>
+      <th class="number">Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let purchasedArticle of purchasedArticles">
+      <td>{{ purchasedArticle.purchasedAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+      <td>{{ purchasedArticle.articleDescription }}</td>
+      <td class="number">{{ purchasedArticle.quantity }}</td>
+      <td class="number">{{ purchasedArticle.unitPrice | currency }}</td>
+      <td class="number">{{ purchasedArticle.quantity * purchasedArticle.unitPrice | currency }}</td>
+    </tr>
+  </tbody>
+</table>

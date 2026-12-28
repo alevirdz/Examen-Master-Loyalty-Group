@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="$(EntityFrameworkVersion)" PrivateAssets="all" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.0.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LoyaltyStore.Business\LoyaltyStore.Business.csproj" />
+    <ProjectReference Include="..\LoyaltyStore.Data\LoyaltyStore.Data.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,58 @@
+services:
+  database:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Password123"
+    ports:
+      - "1433:1433"
+    volumes:
+      - database-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
+
+  api:
+    build: Back
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__LoyaltyStore: "Server=database,1433;Database=LoyaltyStore;User Id=sa;Password=Password123;TrustServerCertificate=True"
+    ports:
+      - "5080:8080"
+    volumes:
+      - article-images:/app/uploads
+    depends_on:
+      database:
+        condition: service_healthy
+
+  front:
+    build: Front
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+
+  migrations:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    profiles: ["tools"]
+    working_dir: /app
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+    volumes:
+      - ./Back:/app
+    command:
+      - sh
+      - -c
+      - >-
+        dotnet tool install dotnet-ef --tool-path /tools --version '10.0.*'
+        && dotnet restore LoyaltyStore.Api
+        && /tools/dotnet-ef migrations add ${MIGRATION_NAME:-InitialCreate} --project LoyaltyStore.Data --startup-project LoyaltyStore.Api
+        && /tools/dotnet-ef migrations script --idempotent --project LoyaltyStore.Data --startup-project LoyaltyStore.Api --output database/create-database.sql
+
+volumes:
+  database-data:
+  article-images:

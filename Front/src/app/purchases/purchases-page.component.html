@@ -1,0 +1,8 @@
+<h1>Mis compras</h1>
+
+<p *ngIf="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
+
+<section class="panel records">
+  <p *ngIf="isLoading">Cargando</p>
+  <app-purchased-articles-table *ngIf="!isLoading" [purchasedArticles]="purchasedArticles"></app-purchased-articles-table>
+</section>

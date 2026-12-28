@@ -1,0 +1,53 @@
+<h1>Carrito</h1>
+
+<p *ngIf="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
+
+<section class="panel records">
+  <p *ngIf="!cartService.items.length">Tu carrito está vacío. <a routerLink="/">Ver artículos</a></p>
+
+  <ng-container *ngIf="cartService.items.length">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Artículo</th>
+          <th class="number">Precio</th>
+          <th class="number">Cantidad</th>
+          <th class="number">Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of cartService.items">
+          <td><img *ngIf="item.imagePath" class="thumbnail" [src]="item.imagePath" [alt]="item.description"></td>
+          <td>{{ item.description }}</td>
+          <td class="number">{{ item.unitPrice | currency }}</td>
+          <td class="number quantity">
+            <button
+              type="button"
+              aria-label="Quitar uno"
+              [disabled]="item.quantity === 1"
+              (click)="cartService.changeQuantity(item.articleId, item.quantity - 1)">−</button>
+            <span>{{ item.quantity }}</span>
+            <button
+              type="button"
+              aria-label="Agregar uno"
+              [disabled]="item.quantity === item.stock"
+              (click)="cartService.changeQuantity(item.articleId, item.quantity + 1)">+</button>
+          </td>
+          <td class="number">{{ item.quantity * item.unitPrice | currency }}</td>
+          <td class="actions">
+            <button type="button" class="danger" (click)="cartService.removeArticle(item.articleId)">Quitar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="checkout">
+      <strong>Total {{ cartService.total | currency }}</strong>
+      <button type="button" class="primary" [disabled]="isPurchasing" (click)="purchaseCart()">
+        {{ isPurchasing ? 'Comprando' : 'Comprar' }}
+      </button>
+    </div>
+  </ng-container>
+</section>

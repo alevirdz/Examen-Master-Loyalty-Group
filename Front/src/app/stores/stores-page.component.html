@@ -1,0 +1,47 @@
+<h1>Tiendas</h1>
+
+<p *ngIf="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
+
+<div class="administration">
+  <form class="panel" [formGroup]="form" (ngSubmit)="saveRecord()">
+    <h2>{{ editedRecord ? 'Editar tienda' : 'Nueva tienda' }}</h2>
+
+    <label for="branchName">Sucursal</label>
+    <input id="branchName" formControlName="branchName" type="text">
+    <small *ngIf="form.get('branchName')?.touched && form.get('branchName')?.invalid">Escribe el nombre de la sucursal</small>
+
+    <label for="address">Dirección</label>
+    <input id="address" formControlName="address" type="text">
+    <small *ngIf="form.get('address')?.touched && form.get('address')?.invalid">Escribe la dirección</small>
+
+    <div class="actions">
+      <button type="submit" class="primary" [disabled]="isSaving">{{ isSaving ? 'Guardando' : 'Guardar' }}</button>
+      <button *ngIf="editedRecord" type="button" (click)="clearForm()">Cancelar</button>
+    </div>
+  </form>
+
+  <section class="panel records">
+    <p *ngIf="isLoading">Cargando</p>
+    <p *ngIf="!isLoading && !records.length">Todavía no hay tiendas</p>
+
+    <table *ngIf="records.length">
+      <thead>
+        <tr>
+          <th>Sucursal</th>
+          <th>Dirección</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let store of records">
+          <td>{{ store.branchName }}</td>
+          <td>{{ store.address }}</td>
+          <td class="actions">
+            <button type="button" (click)="editRecord(store)">Editar</button>
+            <button type="button" class="danger" (click)="deleteRecord(store, store.branchName)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

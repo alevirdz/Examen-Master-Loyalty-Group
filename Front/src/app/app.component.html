@@ -1,0 +1,33 @@
+<header>
+  <a class="brand" routerLink="/">Tienda en línea</a>
+
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Artículos</a>
+
+    <ng-container *ngIf="sessionService.isAdministrator; else customerLinks">
+      <a routerLink="/admin/stores" routerLinkActive="active">Administrar tiendas</a>
+      <a routerLink="/admin/articles" routerLinkActive="active">Administrar artículos</a>
+      <a routerLink="/admin/customers" routerLinkActive="active">Clientes</a>
+    </ng-container>
+
+    <ng-template #customerLinks>
+      <a routerLink="/cart" routerLinkActive="active">Carrito ({{ cartService.articleCount }})</a>
+      <a *ngIf="sessionService.isAuthenticated" routerLink="/purchases" routerLinkActive="active">Mis compras</a>
+    </ng-template>
+  </nav>
+
+  <div class="session">
+    <ng-container *ngIf="sessionService.isAuthenticated; else guestLinks">
+      <span>{{ sessionService.firstName }}</span>
+      <button type="button" (click)="logout()">Cerrar sesión</button>
+    </ng-container>
+
+    <ng-template #guestLinks>
+      <a routerLink="/login">Iniciar sesión</a>
+    </ng-template>
+  </div>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
