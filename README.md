@@ -4,7 +4,7 @@ Tienda en línea con administración de tiendas, artículos y clientes, inicio d
 
 ## El proyecto
 
-El proyecto se divide en 4 capas como se solicita el examen
+El proyecto se divide en 4 capas como lo solicita el examen:
 Bussiness, Data y Entitys. En el Back expongo los endpoints de la API para conectarlo con el Front.
 
 Para iniciar el proyecto debes tener instalado Docker y ejecutar lo siguiente:
@@ -13,15 +13,17 @@ Para iniciar el proyecto debes tener instalado Docker y ejecutar lo siguiente:
 docker compose up -d --build
 ```
 
-Esto levantará la base de datos y la api del backend para que puedan ser consumidos los endpoints.
+Esto levantará la base de datos, la API del backend y el Front, que queda disponible en http://localhost:4200/
 
 El proyecto cuenta con una carpeta Front construida en Angular 11.
 Consume los endpoints que pone a disposición el Backend para las acciones solicitadas de la tienda (CRUD).
-Para iniciar el proyecto debes ejecutar lo siguiente:
+Docker ya lo levanta. Si prefieres ejecutar el Front sin Docker, debes ejecutar lo siguiente:
 _Requieres node versión 16_
-Se recomienda usar el manejador de paquetes de node (nvm)
+Se recomienda usar el manejador de versiones de node (nvm)
 
 ```bash
+docker compose stop front
+cd Front
 npm i
 ```
 
@@ -29,7 +31,7 @@ npm i
 npm run start
 ```
 
-Para iniciar sesión como adminsitrador:
+Para iniciar sesión como administrador:
 Link: http://localhost:4200/
 USER: admin@loyaltystore.local
 PWD: Password123
